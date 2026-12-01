@@ -27,10 +27,22 @@
 *Catat setiap kali menemui error, halusinasi model, perubahan SDK, atau temuan menarik selama ngoding.*
 
 ### Minggu 1 — API, Context & Structured Output
-* **Tanggal:** 
-* **Apa yang dicoba:** 
-* **Gesekan / Bug / Halusinasi yang muncul:** 
-* **Akar masalah & solusi:** 
+
+#### Day 1 — Environment Setup & Keamanan API Key
+- **Tanggal:** 28 Nov 2026
+- **Apa yang dicoba:** Setup lokal dengan `git sparse-checkout`, konfigurasi `.env` + `.gitignore`, dan instalasi `google-genai` di `venv`.
+- **Gesekan / Bug yang muncul:** Hampir ter-commit `.env` lewat web GitHub (terblokir *Secret Scanning*), serta error `invalid path` NTFS Windows saat *checkout* folder repo lama.
+- **Akar masalah & solusi:** Regenerate API key baru, menyimpan `.env` hanya secara lokal di VS Code, dan mengaktifkan `git config core.protectNTFS false`.
+
+#### Day 2 — Eksplorasi `google-genai` SDK, `temperature`, & Mekanisme Fallback
+- **Tanggal:** 1 Des 2026
+- **Apa yang dicoba:** Menulis skrip uji perbandingan `temperature=0.0` vs `0.9` serta membangun fungsi `generate_with_retry_and_fallback`.
+- **Gesekan / Bug yang muncul:**
+  1. `gemini-2.5-flash` mengembalikan `404 NOT_FOUND` (deprecated untuk user baru).
+  2. `gemini-3.8-flash` mengalami `503 UNAVAILABLE` (*high demand*), serta sempat terjadi bug indentasi yang membuat loop berhenti sebelum pindah ke model cadangan.
+- **Akar masalah & solusi:**
+  - Memperbaiki indentasi `raise RuntimeError` ke luar loop `MODELS` dan menambah fallback ke **`gemma-4-26b-a4b-it`** sehingga program tetap sukses tanpa *crash* (dengan *trade-off* tambahan *latency* ~3–4 detik saat terjadi *retry*).
+  - **Hasil uji `temperature`:** `0.0` menghasilkan diksi lugas dan deterministik (cocok untuk Q&A/ringkasan RAG), sedangkan `0.9` menghasilkan diksi lebih metaforis dan variatif (cocok untuk *brainstorming* ide/kuis).
 
 ### Minggu 2 — RAG Pipeline & Backend API
 * **Tanggal:** 
