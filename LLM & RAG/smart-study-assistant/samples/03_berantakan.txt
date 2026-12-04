@@ -1,0 +1,4 @@
+catatan rapat singkat bbrp hal:
+- cek dataset parking slot yg kosong vs terisi jgn sampe ada data leak pas split train test!!
+- k=1 bagus di test awal tp cek juga CV 5-fold biar ga overfitting
+- oh iya jgn lupa update README sm push ke github sblm demo
