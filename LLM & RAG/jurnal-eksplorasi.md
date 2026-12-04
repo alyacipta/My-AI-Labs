@@ -44,24 +44,35 @@
   - Memperbaiki indentasi `raise RuntimeError` ke luar loop `MODELS` dan menambah fallback ke **`gemma-4-26b-a4b-it`** sehingga program tetap sukses tanpa *crash* (dengan *trade-off* tambahan *latency* ~3–4 detik saat terjadi *retry*).
   - **Hasil uji `temperature`:** `0.0` menghasilkan diksi lugas dan deterministik (cocok untuk Q&A/ringkasan RAG), sedangkan `0.9` menghasilkan diksi lebih metaforis dan variatif (cocok untuk *brainstorming* ide/kuis).
 
+#### Day 3–5 — Context Engineering (`context.md`), Structured Output (`StudyNoteOutput`), & CLI Edge Cases
+- **Tanggal:** 2–4 Des 2026
+- **Apa yang dicoba:** Memisahkan aturan peran dan *strict grounding* ke `context.md`, membuat skema `StudyNoteOutput` dengan Pydantic di `schemas.py`, mengubah `main.py` menjadi CLI berbasis `argparse` untuk file `.txt`/`.md`, serta menguji berbagai *edge cases* (teks pendek 1 kalimat, teks teknis/kode, catatan berantakan, dan esai panjang).
+- **Gesekan / Bug yang muncul:**
+  1. **Stabilitas API & Free Tier:** `gemini-3.8-flash` sering terkena `503 UNAVAILABLE` (*high demand*) dan sempat membuat proses terminal *hang*, sementara `gemini-2.5-pro` mengembalikan `404 NOT_FOUND` untuk pengguna baru.
+  2. **Perilaku Structured Output (`StudyNoteOutput`):** Pada teks pendek 1 kalimat, model sempat menyelipkan elemen kosong `''` di dalam `list[str]` dan memunculkan typo token (`"gallement?"`), sedangkan pada teks esai panjang (*privacy vs boundaries*) ringkasan, konsep kunci, dan soal latihannya jauh lebih tajam dan tetap patuh pada isi teks (*strict grounding*).
+  3. **Minor bug pada output:** Sesekali muncul pengulangan kata kecil (seperti `"yang yang"` pada pertanyaan kuis) yang tetap perlu dicek manusia.
+- **Akar masalah & solusi:**
+  - Menghapus `gemini-2.5-pro` dari daftar `MODELS`, memindahkan `gemma-4-26b-a4b-it` ke urutan pertama, serta menurunkan `MAX_RETRIES_PER_MODEL = 1` sehingga waktu respons menjadi jauh lebih cepat tanpa membuang percobaan pada model yang sedang sibuk.
+  - Menyaring string kosong saat menampilkan/menyimpan hasil dari `list[str]` dan mencatat perlunya verifikasi manusia untuk kualitas teks akhir.
+
 ### Minggu 2 — RAG Pipeline & Backend API
-* **Tanggal:** 
-* **Apa yang dicoba:** 
-* **Gesekan / Bug / Halusinasi yang muncul:** 
-* **Akar masalah & solusi:** 
+- **Tanggal:** 
+- **Apa yang dicoba:** 
+- **Gesekan / Bug / Halusinasi yang muncul:** 
+- **Akar masalah & solusi:** 
 
 ### Minggu 3 — Observability, Eval & Model Routing
-* **Tanggal:** 
-* **Apa yang dicoba:** 
-* **Hasil Uji (Akurasi / Latency / Token Cost):** 
-* **Gesekan / Bug / Halusinasi yang muncul:** 
-* **Akar masalah & solusi:** 
+- **Tanggal:** 
+- **Apa yang dicoba:** 
+- **Hasil Uji (Akurasi / Latency / Token Cost):** 
+- **Gesekan / Bug / Halusinasi yang muncul:** 
+- **Akar masalah & solusi:** 
 
 ### Minggu 4 — Deployment & UI Mini
-* **Tanggal:** 
-* **Apa yang dicoba:** 
-* **Gesekan / Bug saat Containerize / Deploy:** 
-* **Akar masalah & solusi:** 
+- **Tanggal:** 
+- **Apa yang dicoba:** 
+- **Gesekan / Bug saat Containerize / Deploy:** 
+- **Akar masalah & solusi:** 
 
 ---
 
@@ -84,5 +95,5 @@
 ---
 
 ### 📌 Keputusan Akhir Arah Fokus 2027
-* **Pilihan Jalur Utama:** `[ ] AI Engineering` | `[ ] ML / Computer Vision` | `[ ] Software / Backend Engineering` | `[ ] Lainnya: ...`
-* **Alasan Utama:** *(Ringkas dalam 2–3 kalimat berdasarkan pengalaman 30 hari ini)*
+- **Pilihan Jalur Utama:** `[ ] AI Engineering` | `[ ] ML / Computer Vision` | `[ ] Software / Backend Engineering` | `[ ] Lainnya: ...`
+- **Alasan Utama:** *(Ringkas dalam 2–3 kalimat berdasarkan pengalaman 30 hari ini)*
